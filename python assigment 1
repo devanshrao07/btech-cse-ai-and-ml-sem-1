@@ -1,0 +1,106 @@
+rint("\nWelcome to the Daily Calorie Tracker!\n")
+
+meals = []
+calories = []
+
+# --- ask number of meals (digits only) ---
+valid = False
+while valid == False:
+    n_input = input("How many meals do you want to enter? ")
+    if n_input.isdigit():
+        n = int(n_input)
+        if n > 0:
+            valid = True
+        else:
+            print("Enter a number greater than 0.")
+    else:
+        print("Enter digits only.")
+
+# --- collect meal names and calories ---
+for i in range(1, n + 1):
+    meal_name = input("Enter meal " + str(i) + " name: ").strip()
+    if meal_name == "":
+        meal_name = "Meal " + str(i)
+    meals.append(meal_name)
+
+    valid_cal = False
+    while valid_cal == False:
+        cal_input = input("Enter calories for " + meal_name + ": ")
+        
+        if cal_input.replace('.', '', 1).isdigit():
+            cal = float(cal_input)
+            if cal >= 0:
+                valid_cal = True
+            else:
+                print("Calories must be >= 0.")
+        else:
+            print("Enter numbers only.")
+    calories.append(cal)
+
+# --- find total and average ---
+total_cal = 0
+count = len(calories)
+
+i = 0
+while i < count:
+    total_cal = total_cal + calories[i]
+    i = i + 1
+
+avg_cal = total_cal / count
+
+# --- daily limit ---
+valid_limit = False
+while valid_limit == False:
+    limit_input = input("\nEnter your daily calorie limit: ")
+    if limit_input.replace('.', '', 1).isdigit():
+        limit = float(limit_input)
+        if limit >= 0:
+            valid_limit = True
+        else:
+            print("Limit must be >= 0.")
+    else:
+        print("Enter numbers only.")
+
+# --- status ---
+print("\nStatus:")
+if total_cal > limit:
+    status_msg = "Warning: You exceeded your daily calorie limit!"
+else:
+    status_msg = "You are within your daily limit."
+print(status_msg)
+
+# --- formatted table ---
+print("\nCalorie Report")
+print("Meal Name\tCalories")
+print("--------------------------------")
+
+i = 0
+while i < count:
+    print(meals[i] + "\t" + str(round(calories[i], 2)))
+    i = i + 1
+
+print("--------------------------------")
+print("Total:\t\t" + str(round(total_cal, 2)))
+print("Average:\t" + str(round(avg_cal, 2)))
+
+# --- save to file (simple append) ---
+save = input("\nSave report to file? (y/n): ").lower()
+
+if save == "y":
+    f = open("calorie_log.txt", "a")
+    f.write("\nNew Session:\n")
+    f.write("Meals and Calories:\n")
+
+    i = 0
+    while i < count:
+        f.write(meals[i] + ": " + str(calories[i]) + " kcal\n")
+        i = i + 1
+
+    f.write("Total: " + str(total_cal) + "\n")
+    f.write("Average: " + str(avg_cal) + "\n")
+    f.write("Limit: " + str(limit) + "\n")
+    f.write("Status: " + status_msg + "\n")
+    f.write("------------------------\n")
+    f.close()
+
+    print("Report saved to calorie_log.txt")
