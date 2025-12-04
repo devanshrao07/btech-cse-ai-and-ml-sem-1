@@ -1,4 +1,4 @@
-rint("\nWelcome to the Daily Calorie Tracker!\n")
+print("\nWelcome to the Daily Calorie Tracker!\n")
 
 meals = []
 calories = []
